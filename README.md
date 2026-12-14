@@ -1,23 +1,21 @@
-# State of Thought Website
+# State of Thought Enables Endogenous Reasoning
 
-Project website for **State of Thought (SoT)**.
+[Project page](https://gongzhiren.github.io/SoT-website/) · [Paper](https://arxiv.org/abs/2609.16055) · [Code](https://github.com/GongZhiren/State-of-Thought) · [Tutorial](https://gongzhiren.github.io/SoT-website/tutorial.html)
 
 ## Local Preview
 
-Run a local static server from this directory:
+Run a local static server from the repository root.
 
 ```bash
-cd "/scratch/gongzhiren/MoT/papers/website"
-python -m http.server 8080
+python3 -m http.server --bind 127.0.0.1 8080
 ```
 
-Open:
-
-`http://localhost:8080`
+Open [the preview](http://127.0.0.1:8080/).
 
 ## Structure
 
+- `tutorial.html`: narrated walkthrough and captions
 - `index.html`: page content and section structure
 - `styles.css`: visual theme and responsive layout
-- `script.js`: lightbox, nav highlight, and case tabs
+- `script.js`: figure viewer, navigation, case tabs and BibTeX copy
 - `assets/`: figures converted from paper assets

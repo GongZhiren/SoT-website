@@ -1,3 +1,28 @@
+function initCitationButtons() {
+  const bib = document.getElementById("bib");
+  if (!bib) return;
+  for (const button of document.querySelectorAll("#copyCiteHero, #copyBib")) {
+    const label = button.textContent;
+    let timer;
+    button.addEventListener("click", async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(bib.textContent.trim());
+        button.textContent = "Copied";
+      } catch {
+        bib.scrollIntoView({ block: "center" });
+        const range = document.createRange();
+        range.selectNodeContents(bib);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = "Select and copy";
+      }
+      timer = setTimeout(() => { button.textContent = label; }, 1800);
+    });
+  }
+}
+
 function initLightbox() {
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightboxImg");
@@ -129,6 +154,7 @@ function initResultPanels() {
   });
 }
 
+initCitationButtons();
 initLightbox();
 initNavHighlight();
 initDatasetTabs();

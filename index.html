@@ -3,15 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>State of Thought (SoT) | Project Website</title>
+  <title>State of Thought Enables Endogenous Reasoning</title>
   <meta name="description" content="State of Thought enables endogenous reasoning by state-conditioned evidence organization.">
-  <meta property="og:title" content="State of Thought Enables Endogenous Reasoning">
-  <meta property="og:description" content="NeurIPS 2026 · A 582-parameter controller lets frozen models recall evidence and decide when to stop.">
+  <link rel="canonical" href="https://gongzhiren.github.io/SoT-website/">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="State of Thought Enables Endogenous Reasoning">
+  <meta property="og:description" content="State of Thought enables endogenous reasoning by state-conditioned evidence organization.">
   <meta property="og:url" content="https://gongzhiren.github.io/SoT-website/">
-  <meta property="og:image" content="https://gongzhiren.github.io/SoT-website/assets/poster/sot-banner.png">
-  <meta property="og:image:alt" content="SoT illustration: internal state guides evidence recall, the next thought, and stopping.">
+  <meta property="og:image" content="https://gongzhiren.github.io/SoT-website/assets/sot-banner.png">
+  <meta property="og:image:alt" content="State of Thought Enables Endogenous Reasoning">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="State of Thought Enables Endogenous Reasoning">
+  <meta name="citation_author" content="Zhiren Gong">
+  <meta name="citation_author" content="Zihao Zeng">
+  <meta name="citation_author" content="Yikun Hou">
+  <meta name="citation_author" content="Ming Xiao">
+  <meta name="citation_author" content="Chau Yuen">
+  <meta name="citation_author" content="Wei Yang Bryan Lim">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2609.16055">
+  <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems">
+  <meta name="citation_arxiv_id" content="2609.16055">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.16055">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -44,7 +57,6 @@
         <span>State of Thought</span>
       </a>
       <nav>
-        <a href="#poster">Poster highlights</a>
         <a href="#abstract">Abstract</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
@@ -58,21 +70,17 @@
 
   <main id="top">
     <section class="hero container">
-      <figure class="poster-banner">
-        <img src="./assets/poster/sot-banner.png" width="2172" height="724" fetchpriority="high" alt="State of Thought: a model's evolving internal state guides historical evidence recall, the next thought, and when to stop.">
-        <figcaption>NeurIPS 2026 <span aria-hidden="true">/</span> State-guided evidence. Adaptive reasoning. Frozen backbones.</figcaption>
-      </figure>
       <div class="hero-copy">
         <p class="pill">State-Driven Reasoning · NeurIPS 2026</p>
         <h1>State of Thought Enables Endogenous Reasoning</h1>
         <p class="subtitle">
-          SoT reframes test-time reasoning as a closed loop: the model's endogenous state selects the right historical evidence
-          for the next step and controls when to stop, rather than following fixed external reasoning programs.
+          What should a model recall, and when should it answer? At each reasoning step,
+          SoT uses the model’s own internal state to make both decisions.
         </p>
         <div class="author-hero">
           <p class="author-hero-names">
-            Zhiren Gong<sup>1,2</sup>, Yikun Hou<sup>1</sup>, Zihao Zeng<sup>1</sup>, Ming Xiao<sup>4</sup>,
-            Chau Yuen<sup>3</sup>, Wei Yang Bryan Lim<sup>1</sup>
+            <span>Zhiren Gong<sup>1,2</sup></span>, <span>Zihao Zeng<sup>1</sup></span>, <span>Yikun Hou<sup>1</sup></span>, <span>Ming Xiao<sup>4</sup></span>,
+            <span>Chau Yuen<sup>3</sup></span>, <span>Wei Yang Bryan Lim<sup>1</sup></span>
           </p>
           <p class="author-hero-affils">
             <span><sup>1</sup> College of Computing and Data Science, Nanyang Technological University</span>
@@ -82,63 +90,65 @@
           </p>
         </div>
         <p class="hero-highlight">
-          Across <strong>3 LLMs</strong> and <strong>2 VLM scales</strong> (16 text benchmarks + 3 multimodal tasks), a
-          <strong>582-parameter</strong> controller on frozen backbones improves accuracy while cutting generated
-          tokens by <strong>62.6%</strong> and latency by <strong>44.6%</strong>.
+          With <strong>582 trainable parameters</strong> and frozen backbones, SoT improved accuracy
+          across 16 text benchmarks on 3 LLMs while reducing generated tokens by <strong>62.6%</strong>
+          and latency by <strong>44.6%</strong> relative to the mean baselines.
         </p>
         <div class="cta">
-          <a class="btn btn-soft" href="tutorial.html">▶ Watch the tutorial</a>
           <a class="btn btn-soft" href="https://arxiv.org/abs/2609.16055" target="_blank" rel="noreferrer">Paper (arXiv)</a>
+          <a class="btn btn-soft" href="tutorial.html">▶ Tutorial</a>
           <a class="btn btn-soft" href="https://github.com/GongZhiren/State-of-Thought" target="_blank" rel="noreferrer">Code</a>
-          <a class="btn btn-soft" href="https://arxiv.org/bibtex/2609.16055" target="_blank" rel="noreferrer">Cite (BibTeX)</a>
+          <a class="btn btn-soft" href="#citation">Cite</a>
         </div>
       </div>
-      <figure class="hero-anim-card" aria-label="A live example of State of Thought reasoning">
-        <div class="sot-stage">
-          <div class="sot-head">
-            <span class="sot-badge">Reasoning, from the inside</span>
-            <span class="sot-loop" title="closed loop"></span>
-          </div>
-          <p class="sot-q"><b>Ask</b><span id="sotQ">Which bag for a rainy hiking trip?</span></p>
-          <div class="sot-main">
-            <div class="sot-chain" id="sotChain"></div>
-            <aside class="sot-side">
-              <div class="sot-panel">
-                <h5>endogenous state m<sub>t</sub></h5>
-                <div class="sot-gauges">
-                  <span class="sot-g" style="color:#46c5d9"><i class="bar"></i><b class="lab">δ</b></span>
-                  <span class="sot-g" style="color:#5e8dff"><i class="bar"></i><b class="lab">v</b></span>
-                  <span class="sot-g" style="color:#3aa88f"><i class="bar"></i><b class="lab">c</b></span>
-                  <span class="sot-g" style="color:#63dfbf"><i class="bar"></i><b class="lab">H</b></span>
-                </div>
-              </div>
-              <div class="sot-panel">
-                <h5>p(stop)</h5>
-                <div class="sot-stopbar"><i id="sotStopFill"></i><u></u></div>
-                <div class="sot-sel" id="sotSel"></div>
-              </div>
-            </aside>
-          </div>
-          <p class="sot-cap">Each step, the <b>endogenous state</b> re-selects only the past steps that matter <em>for this step</em> (green links) — then raises <b>p(stop)</b> as the answer locks in.</p>
-          <div class="sot-res">
-            <div class="sot-cmp">
-              <div class="sot-cmprow"><span>Chain-of-Thought</span><span class="sot-bar"><i data-w="100" style="background:linear-gradient(90deg,#9fb2cc,#c3d0e0)"></i></span><b>520 tok</b></div>
-              <div class="sot-cmprow"><span>State of Thought</span><span class="sot-bar"><i data-w="38" style="background:linear-gradient(90deg,var(--blue),var(--mint))"></i></span><b style="color:#0f5a4a">198 tok</b></div>
-            </div>
-            <div class="sot-stats">
-              <div class="sot-stat"><div class="big g" id="sotTok">—</div><div class="lab">fewer tokens generated</div></div>
-              <div class="sot-stat"><div class="big g" id="sotLat">—</div><div class="lab">lower end-to-end latency</div></div>
-              <div class="sot-stat"><div class="big">582</div><div class="lab">param controller, frozen backbone</div></div>
-            </div>
-            <p class="sot-foot">One tiny controller reads the endogenous state to organize evidence and stop early — consistent gains across <b>3 LLMs + 2 VLMs</b>.</p>
-          </div>
-        </div>
+      <figure class="card figure-card concept-figure">
+        <img src="./assets/state-driven-evidence.png" width="1672" height="941" fetchpriority="high" alt="The same reasoning history yields different selections. One state recalls steps 1 and 4, the next recalls steps 2 and 5." data-full="./assets/state-driven-evidence.png">
+        <figcaption><strong>Same history, different evidence.</strong> In this example, the model recalls steps 1 and 4, then switches to steps 2 and 5 as its state changes.</figcaption>
       </figure>
-
       <div class="hero-bottom grid2">
-        <figure class="card figure-card">
-          <img src="./assets/intro_main.png" alt="From external control to endogenous state-conditioned reasoning" data-full="./assets/intro_main.png" loading="lazy">
-          <figcaption>Figure. Paradigm shift: from external control to endogenous state-conditioned reasoning.</figcaption>
+        <figure class="hero-anim-card" aria-label="A live example of State of Thought reasoning">
+          <div class="sot-stage">
+            <div class="sot-head">
+              <span class="sot-badge">Worked example</span>
+              <div class="sot-controls" hidden>
+                <button type="button" id="sotToggle" aria-controls="sotChain">Pause</button>
+                <button type="button" id="sotNext" aria-controls="sotChain">Next example</button>
+              </div>
+            </div>
+            <p class="sot-q" aria-live="polite"><b>Ask</b><span id="sotQ">Which bag for a rainy hiking trip?</span></p>
+            <div class="sot-main">
+              <div class="sot-chain" id="sotChain"></div>
+              <aside class="sot-side">
+                <div class="sot-panel">
+                  <h5>endogenous state m<sub>t</sub></h5>
+                  <div class="sot-gauges">
+                    <span class="sot-g" style="color:#46c5d9"><i class="bar"></i><b class="lab">δ</b></span>
+                    <span class="sot-g" style="color:#5e8dff"><i class="bar"></i><b class="lab">v</b></span>
+                    <span class="sot-g" style="color:#3aa88f"><i class="bar"></i><b class="lab">c</b></span>
+                    <span class="sot-g" style="color:#63dfbf"><i class="bar"></i><b class="lab">H</b></span>
+                  </div>
+                </div>
+                <div class="sot-panel">
+                  <h5>p(stop)</h5>
+                  <div class="sot-stopbar"><i id="sotStopFill"></i><u></u></div>
+                  <div class="sot-sel" id="sotSel"></div>
+                </div>
+              </aside>
+            </div>
+            <p class="sot-cap">Green links show which earlier steps the model recalls. The gauges illustrate how its state and stopping probability can change.</p>
+            <div class="sot-res">
+              <div class="sot-cmp">
+                <div class="sot-cmprow"><span>Mean baseline</span><span class="sot-bar"><i style="width:100%;background:linear-gradient(90deg,#9fb2cc,#c3d0e0)"></i></span><b>100%</b></div>
+                <div class="sot-cmprow"><span>State of Thought</span><span class="sot-bar"><i style="width:37.4%;background:linear-gradient(90deg,var(--blue),var(--mint))"></i></span><b style="color:#0f5a4a">37.4%</b></div>
+              </div>
+              <div class="sot-stats">
+                <div class="sot-stat"><div class="big g" id="sotTok">-62.6%</div><div class="lab">generated tokens</div></div>
+                <div class="sot-stat"><div class="big g" id="sotLat">-44.6%</div><div class="lab">end-to-end latency</div></div>
+                <div class="sot-stat"><div class="big">582</div><div class="lab">trainable parameters</div></div>
+              </div>
+              <p class="sot-foot">Token use relative to the mean baselines across three LLMs. <a href="#efficiency">See efficiency results</a>.</p>
+            </div>
+          </div>
         </figure>
         <article class="card">
           <h3>Why This Paradigm Matters</h3>
@@ -167,61 +177,8 @@
         <article><h3>1.76×</h3><p>Symbolic/code gain factor</p></article>
         <article><h3>2.51×</h3><p>Long-context gain factor</p></article>
         <article><h3>582</h3><p>Controller parameters</p></article>
-        <article><h3>84.1%</h3><p>Black-box judge agreement</p></article>
+        <article><h3>84.1%</h3><p>Judge agreement (arXiv v2)</p></article>
       </div>
-    </section>
-
-    <section id="poster" class="container section poster-section" aria-labelledby="poster-title">
-      <div class="poster-heading">
-        <p class="poster-eyebrow">From the NeurIPS 2026 poster</p>
-        <h2 id="poster-title">Let the model steer its own reasoning.</h2>
-        <p>The same history can support different next steps. SoT uses the model's evolving state to choose which earlier evidence to recall and whether to continue or answer.</p>
-      </div>
-      <div class="poster-story">
-        <figure class="poster-illustration figure-card">
-          <img src="./assets/poster/state-driven-evidence.png" width="1672" height="941" alt="Conceptual comparison: fixed scripts and expanded search versus SoT selecting different historical evidence as its internal state evolves." data-full="./assets/poster/state-driven-evidence.png" loading="lazy">
-          <figcaption>Poster illustration · Active evidence changes with the state. This is a conceptual explanation, not a measured trace. Select the image to enlarge.</figcaption>
-        </figure>
-        <div class="poster-steps">
-          <article>
-            <span class="poster-step-label">Read the state</span>
-            <h3>A compact view of the trajectory</h3>
-            <p>Four coordinates summarize dispersion, step size, directional consistency, and predictive uncertainty.</p>
-          </article>
-          <article>
-            <span class="poster-step-label">Recall evidence</span>
-            <h3>The right history for this step</h3>
-            <p>A 577-parameter selector matches the current state to past states and recalls useful earlier reasoning.</p>
-          </article>
-          <article>
-            <span class="poster-step-label">Stop or continue</span>
-            <h3>Answer when the support is ready</h3>
-            <p>A 5-parameter stopping head reads the same state. The backbone stays frozen throughout.</p>
-          </article>
-          <a class="poster-text-link" href="#method">Explore the method and original research figures</a>
-        </div>
-      </div>
-      <div class="poster-findings">
-        <article>
-          <p class="poster-finding-value">13 / 16</p>
-          <h3>Llama-3.1-8B benchmarks led</h3>
-          <p>Including +24.1 accuracy points on HumanEval, +20.7 on DROP, and +19.6 on ProofWriter over each task's strongest of 12 baselines.</p>
-          <a href="#results">See the full result tables</a>
-        </article>
-        <article>
-          <p class="poster-finding-value">5 / 6</p>
-          <h3>Vision–language settings led</h3>
-          <p>Across three tasks at 7B and 32B, including all three 32B tasks. Relative to search: 74.9% fewer tokens and 73.5% less time on average.</p>
-          <a href="#efficiency">Explore accuracy and efficiency</a>
-        </article>
-        <article>
-          <p class="poster-finding-value">7–17 s</p>
-          <h3>CPU refit from cached trajectories</h3>
-          <p>582 parameters; three fresh Llama-3.1-8B release CLI runs on a single Xeon Gold 6530 thread, from launch through checkpoint save. Trajectory collection is excluded.</p>
-          <a href="https://github.com/GongZhiren/State-of-Thought#quick-start" target="_blank" rel="noreferrer">Try the released training workflow</a>
-        </article>
-      </div>
-      <p class="poster-source">Poster highlights use the stated model and baseline comparisons. Detailed tables, exploratory experiments, case studies, and the video tutorial continue below.</p>
     </section>
 
     <section id="abstract" class="container section">
@@ -252,6 +209,10 @@
 
     <section id="method" class="container section">
       <h2>Method</h2>
+        <figure class="card figure-card framework-figure">
+          <img src="./assets/intro_main.png" alt="From external control to endogenous state-conditioned reasoning" data-full="./assets/intro_main.png" loading="lazy">
+          <figcaption>Figure. Paradigm shift: from external control to endogenous state-conditioned reasoning.</figcaption>
+        </figure>
       <div class="grid3 method-flow">
         <article class="card">
           <h3>1) Read the endogenous state</h3>
@@ -291,8 +252,8 @@
         <h3>Mechanism Insight</h3>
         <ul>
           <li><strong>Tiny, frozen-backbone controller:</strong> only a <strong>582-parameter</strong> interface is trained
-            (a 16×32 selection head + a 4→1 stopping head); the backbone stays frozen. The selector is stable across
-            problem-held-out refits (AUC 0.779 ± 0.005).</li>
+            (577 parameters for evidence selection and 5 for stopping). The selector achieved an AUC of 0.779 ± 0.005 across five refits with held-out problems.</li>
+          <li><strong>CPU refit in 7–17 seconds:</strong> three runs on one Xeon Gold 6530 thread, from CLI launch to checkpoint save, using cached Llama-3.1-8B trajectories. This excludes trajectory collection. <a href="https://github.com/GongZhiren/State-of-Thought#quick-start">Refit the controller</a>.</li>
           <li><strong>Generalization source:</strong> SoT transfers as a control principle, not as a dataset-specific prompt recipe.</li>
           <li><strong>Efficiency source:</strong> compute is redirected to state-matched support, rather than uniformly longer chains.</li>
           <li><strong>Interpretability:</strong> state clusters align with distinct evidence-selection and stop behaviors.</li>
@@ -302,6 +263,18 @@
 
     <section id="results" class="container section">
       <h2>Main Results</h2>
+      <div class="grid2 results-summary">
+        <article class="card">
+          <h3>SoT led on 13 of 16 text benchmarks</h3>
+          <p>On Llama-3.1-8B, the largest gains over the strongest of 12 baselines per task were
+            <strong>24.1 points on HumanEval</strong>, 20.7 on DROP and 19.6 on ProofWriter.</p>
+        </article>
+        <article class="card">
+          <h3>SoT led in 5 of 6 vision–language settings</h3>
+          <p>It led on all three tasks at 32B. Across both model sizes, SoT used
+            <strong>74.9% fewer tokens</strong> and <strong>73.5% less time</strong> than search on average.</p>
+        </article>
+      </div>
       <article class="card">
         <h3>Main Result Table (Llama-3.1-8B · Quantitative + Symbolic/Code)</h3>
         <div class="table-scroll">
@@ -595,11 +568,7 @@
 
     <section id="resources" class="container section">
       <h2>Resources</h2>
-      <div class="grid3">
-        <a class="card resource-card" href="#poster" style="text-decoration:none">
-          <h3>Poster highlights</h3>
-          <p>A visual guide to state-guided recall, stopping, and the main text and vision–language results.</p>
-        </a>
+      <div class="grid3 resource-grid">
         <a class="card resource-card" href="tutorial.html" style="text-decoration:none">
           <h3>▶ Tutorial</h3>
           <p>A narrated, animated ~4½-minute video tour of the problem, the idea, and the results.</p>
@@ -612,11 +581,28 @@
           <h3>Code</h3>
           <p>Reference implementation on GitHub — <strong>GongZhiren/State-of-Thought</strong>.</p>
         </a>
-        <a class="card resource-card" href="https://arxiv.org/bibtex/2609.16055" target="_blank" rel="noreferrer" style="text-decoration:none">
+        <a class="card resource-card" href="#citation" style="text-decoration:none">
           <h3>Citation</h3>
-          <p>Export <strong>BibTeX</strong> from arXiv.</p>
+          <p>View and copy the <strong>NeurIPS 2026 BibTeX</strong> entry.</p>
         </a>
       </div>
+
+      <article class="card" id="citation">
+        <div class="bib-head">
+          <h3>BibTeX</h3>
+          <button id="copyBib" class="btn btn-sm btn-soft" type="button" aria-live="polite">Copy BibTeX</button>
+        </div>
+        <pre id="bib">@inproceedings{gong2026state,
+  title         = {State of Thought Enables Endogenous Reasoning},
+  author        = {Gong, Zhiren and Zeng, Zihao and Hou, Yikun and Xiao, Ming and Yuen, Chau and Lim, Wei Yang Bryan},
+  booktitle     = {Advances in Neural Information Processing Systems},
+  year          = {2026},
+  eprint        = {2609.16055},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2609.16055}
+}</pre>
+      </article>
 
       <article class="card contact-card">
         <h3>Contact</h3>
@@ -648,8 +634,8 @@
       {q:'Which bag for a rainy hiking trip?',
        steps:['Needs: waterproof and easy to carry.','A paper bag would soak through.','A suitcase is awkward on a trail.','A waterproof backpack fits both needs.','Its side pocket holds the water bottle.','Take the waterproof backpack.'],
        deps:[[],[0],[0],[0],[3],[0,3,4]]},
-      {q:'A 5-pack is $20, a single is $5. Cheapest way to get 8?',
-       steps:['Goal: 8 bottles at the lowest cost.','One 5-pack covers 5 for $20.','3 more as singles cost 3 x $5 = $15.','So a 5-pack + 3 singles = $35.','All 8 as singles would be $40.','$35: one 5-pack plus 3 singles.'],
+      {q:'A 5-pack costs $20 and a single costs $5. What is the cheapest way to buy 8?',
+       steps:['Goal: 8 bottles at the lowest cost.','One 5-pack covers 5 for $20.','3 more as singles cost 3 × $5 = $15.','So a 5-pack + 3 singles = $35.','All 8 as singles would be $40.','$35: one 5-pack plus 3 singles.'],
        deps:[[],[0],[0,1],[1,2],[0],[3,4]]},
       {q:"It's 9:40 and a task takes 25 min - done before 10?",
        steps:['Start time is 9:40.','The task takes 25 minutes.','9:40 + 25 min = 10:05.','10:05 is later than 10:00.','No - it finishes at 10:05.'],
@@ -657,29 +643,32 @@
     ];
     let reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
     let exi=0, i=0, timer=null, svg=null, chips=[];
-    const STEP=2050, HOLD=2700;
+    const STEP=2050, HOLD=4200;
+    const toggle=document.getElementById('sotToggle');
+    const controls=toggle.parentElement;
+    const stage=chain.closest('.sot-stage');
+    let paused=reduce;
     function build(){
       const ex=EX[exi]; qEl.textContent=ex.q; chain.innerHTML='';
       svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','sot-arcs'); chain.appendChild(svg);
       chips=ex.steps.map((t,k)=>{ const ans=(k===ex.steps.length-1); const d=document.createElement('div');
         d.className='sot-chip'+(ans?' ans':'');
         d.innerHTML='<span class="n">'+(ans?'\u2713':(k+1))+'</span><span class="t">'+t+'</span>';
-        d.style.display='none'; chain.appendChild(d); return d; });
+        d.style.visibility='hidden'; chain.appendChild(d); return d; });
       i=0;
     }
-    function draw(){
+    function draw(animate=true){
       const ex=EX[exi];
-      chips.forEach((c,k)=>{ c.style.display = (k<=i)?'':'none'; });
-      const cr=chain.getBoundingClientRect();
-      const cy=chips.map(c=>{const r=c.getBoundingClientRect(); return r.top-cr.top+r.height/2;});
+      chips.forEach((c,k)=>{ c.style.visibility = (k<=i)?'visible':'hidden'; });
+      const cy=chips.map(c=>c.offsetTop+c.offsetHeight/2);
       const gx=12, deps=ex.deps[i]||[];
       svg.setAttribute('viewBox','0 0 '+chain.clientWidth+' '+chain.clientHeight); svg.innerHTML='';
       deps.forEach(j=>{ const y0=cy[j], y1=cy[i], pa=document.createElementNS(NS,'path');
         pa.setAttribute('d','M '+gx+' '+y0+' C '+(gx-13)+' '+y0+', '+(gx-13)+' '+y1+', '+gx+' '+y1);
         pa.setAttribute('fill','none'); pa.setAttribute('stroke','#3aa88f'); pa.setAttribute('stroke-width','2.3'); pa.setAttribute('stroke-linecap','round'); pa.setAttribute('opacity','.92');
         pa.style.filter='drop-shadow(0 0 3px rgba(58,168,143,.55))';
-        const len=Math.abs(y1-y0)+34; pa.setAttribute('stroke-dasharray',len); pa.setAttribute('stroke-dashoffset',reduce?0:len);
-        if(!reduce&&pa.animate) pa.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:520,fill:'forwards',easing:'ease-out'});
+        const len=Math.abs(y1-y0)+34; pa.setAttribute('stroke-dasharray',len); pa.setAttribute('stroke-dashoffset',reduce||!animate?0:len);
+        if(animate&&!reduce&&pa.animate) pa.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:520,fill:'forwards',easing:'ease-out'});
         svg.appendChild(pa); });
       for(let k=0;k<=i;k++){ const c=document.createElementNS(NS,'circle'); const isCur=k===i, isDep=deps.indexOf(k)>=0;
         c.setAttribute('cx',gx); c.setAttribute('cy',cy[k]); c.setAttribute('r', isCur?5:(isDep?4.6:3.2));
@@ -689,29 +678,41 @@
       if(selEl) selEl.textContent = i===0 ? 'step 1 \u00b7 first evidence' : (deps.length ? ('step '+(i+1)+' \u00b7 uses '+deps.map(d=>d+1).join(', ')) : ('step '+(i+1)));
       const ans=(i===ex.steps.length-1); if(stopFill) stopFill.style.width=(ans?100:(12+(i/(ex.steps.length-1))*72))+'%';
     }
-    function tick(){ const ex=EX[exi];
-      if(i<ex.steps.length){ draw(); i++; timer=setTimeout(tick,STEP); } else { timer=setTimeout(next,HOLD); } }
-    function next(){ chain.style.opacity='0';
-      timer=setTimeout(()=>{ exi=(exi+1)%EX.length; build(); requestAnimationFrame(()=>{ chain.style.opacity='1'; tick(); }); },400); }
+    function showStep(animate=true){
+      clearTimeout(timer);
+      draw(animate);
+      if (paused) return;
+      const atEnd=i===chips.length-1;
+      timer=setTimeout(() => {
+        if (atEnd) nextExample();
+        else { i++; showStep(); }
+      }, atEnd ? HOLD : STEP);
+    }
+    function nextExample(){
+      exi=(exi+1)%EX.length;
+      build();
+      if (paused) i=chips.length-1;
+      showStep(!paused);
+    }
+    function updatePlayback(){
+      toggle.textContent=paused ? 'Play' : 'Pause';
+      stage.classList.toggle('is-paused',paused);
+    }
+    toggle.addEventListener('click', () => {
+      paused=!paused;
+      if (!paused && i===chips.length-1) i=0;
+      updatePlayback();
+      showStep(false);
+    });
+    document.getElementById('sotNext').addEventListener('click', nextExample);
+    controls.hidden=false;
     build();
-    if(reduce){ i=EX[0].steps.length-1; draw(); } else requestAnimationFrame(tick);
-  })();
-  /* SoT result strip: token/latency payoff animates once on first view */
-  (function(){
-    var res=document.querySelector('.sot-res'); if(!res) return;
-    var bars=res.querySelectorAll('.sot-bar i');
-    var tok=document.getElementById('sotTok'), lat=document.getElementById('sotLat');
-    function countUp(el,to,dur){ if(!el)return; var t0=null;
-      function f(ts){ if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-k,3);
-        el.textContent='-'+Math.round(to*e)+'%'; if(k<1)requestAnimationFrame(f);} requestAnimationFrame(f); }
-    function go(){ bars.forEach(function(b){ b.style.width=b.getAttribute('data-w')+'%'; });
-      countUp(tok,62,1000); countUp(lat,45,1000); }
-    var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;}catch(e){}
-    if(reduce){ bars.forEach(function(b){b.style.width=b.getAttribute('data-w')+'%';}); if(tok)tok.textContent='-62%'; if(lat)lat.textContent='-45%'; return; }
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){go();io.disconnect();}});},{threshold:.4});
-      io.observe(res);
-    } else go();
+    if (reduce) i=chips.length-1;
+    updatePlayback();
+    showStep();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => draw(false)).observe(chain);
+    }
   })();
   </script>
   <script src="./script.js"></script>
