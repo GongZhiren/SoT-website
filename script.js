@@ -4,15 +4,37 @@ function initLightbox() {
   const closeBtn = document.getElementById("lightboxClose");
   if (!lightbox || !lightboxImg || !closeBtn) return;
 
+  let previousFocus;
+  let previousOverflow = "";
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", "Expanded research figure");
+
+  function openLightbox(img) {
+    const src = img.getAttribute("data-full");
+    if (!src) return;
+    previousFocus = document.activeElement;
+    previousOverflow = document.body.style.overflow;
+    lightboxImg.src = src;
+    lightboxImg.alt = img.alt;
+    lightbox.classList.add("show");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
   const imgs = document.querySelectorAll("img[data-full]");
   imgs.forEach((img) => {
-    img.addEventListener("click", () => {
-      const src = img.getAttribute("data-full");
-      if (!src) return;
-      lightboxImg.src = src;
-      lightbox.classList.add("show");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-haspopup", "dialog");
+    img.setAttribute("aria-label", `Enlarge figure: ${img.alt}`);
+    img.addEventListener("click", () => openLightbox(img));
+    img.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(img);
+      }
     });
   });
 
@@ -20,7 +42,8 @@ function initLightbox() {
     lightbox.classList.remove("show");
     lightbox.setAttribute("aria-hidden", "true");
     lightboxImg.src = "";
-    document.body.style.overflow = "";
+    document.body.style.overflow = previousOverflow;
+    previousFocus?.focus({ preventScroll: true });
   }
 
   closeBtn.addEventListener("click", closeLightbox);
@@ -29,6 +52,10 @@ function initLightbox() {
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && lightbox.classList.contains("show")) closeLightbox();
+    if (event.key === "Tab" && lightbox.classList.contains("show")) {
+      event.preventDefault();
+      closeBtn.focus();
+    }
   });
 }
 

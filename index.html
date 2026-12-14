@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>State of Thought (SoT) | Project Website</title>
   <meta name="description" content="State of Thought enables endogenous reasoning by state-conditioned evidence organization.">
+  <meta property="og:title" content="State of Thought Enables Endogenous Reasoning">
+  <meta property="og:description" content="NeurIPS 2026 · A 582-parameter controller lets frozen models recall evidence and decide when to stop.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gongzhiren.github.io/SoT-website/">
+  <meta property="og:image" content="https://gongzhiren.github.io/SoT-website/assets/poster/sot-banner.png">
+  <meta property="og:image:alt" content="SoT illustration: internal state guides evidence recall, the next thought, and stopping.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -37,6 +44,7 @@
         <span>State of Thought</span>
       </a>
       <nav>
+        <a href="#poster">Poster highlights</a>
         <a href="#abstract">Abstract</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
@@ -50,6 +58,10 @@
 
   <main id="top">
     <section class="hero container">
+      <figure class="poster-banner">
+        <img src="./assets/poster/sot-banner.png" width="2172" height="724" fetchpriority="high" alt="State of Thought: a model's evolving internal state guides historical evidence recall, the next thought, and when to stop.">
+        <figcaption>NeurIPS 2026 <span aria-hidden="true">/</span> State-guided evidence. Adaptive reasoning. Frozen backbones.</figcaption>
+      </figure>
       <div class="hero-copy">
         <p class="pill">State-Driven Reasoning · NeurIPS 2026</p>
         <h1>State of Thought Enables Endogenous Reasoning</h1>
@@ -157,6 +169,59 @@
         <article><h3>582</h3><p>Controller parameters</p></article>
         <article><h3>84.1%</h3><p>Black-box judge agreement</p></article>
       </div>
+    </section>
+
+    <section id="poster" class="container section poster-section" aria-labelledby="poster-title">
+      <div class="poster-heading">
+        <p class="poster-eyebrow">From the NeurIPS 2026 poster</p>
+        <h2 id="poster-title">Let the model steer its own reasoning.</h2>
+        <p>The same history can support different next steps. SoT uses the model's evolving state to choose which earlier evidence to recall and whether to continue or answer.</p>
+      </div>
+      <div class="poster-story">
+        <figure class="poster-illustration figure-card">
+          <img src="./assets/poster/state-driven-evidence.png" width="1672" height="941" alt="Conceptual comparison: fixed scripts and expanded search versus SoT selecting different historical evidence as its internal state evolves." data-full="./assets/poster/state-driven-evidence.png" loading="lazy">
+          <figcaption>Poster illustration · Active evidence changes with the state. This is a conceptual explanation, not a measured trace. Select the image to enlarge.</figcaption>
+        </figure>
+        <div class="poster-steps">
+          <article>
+            <span class="poster-step-label">Read the state</span>
+            <h3>A compact view of the trajectory</h3>
+            <p>Four coordinates summarize dispersion, step size, directional consistency, and predictive uncertainty.</p>
+          </article>
+          <article>
+            <span class="poster-step-label">Recall evidence</span>
+            <h3>The right history for this step</h3>
+            <p>A 577-parameter selector matches the current state to past states and recalls useful earlier reasoning.</p>
+          </article>
+          <article>
+            <span class="poster-step-label">Stop or continue</span>
+            <h3>Answer when the support is ready</h3>
+            <p>A 5-parameter stopping head reads the same state. The backbone stays frozen throughout.</p>
+          </article>
+          <a class="poster-text-link" href="#method">Explore the method and original research figures</a>
+        </div>
+      </div>
+      <div class="poster-findings">
+        <article>
+          <p class="poster-finding-value">13 / 16</p>
+          <h3>Llama-3.1-8B benchmarks led</h3>
+          <p>Including +24.1 accuracy points on HumanEval, +20.7 on DROP, and +19.6 on ProofWriter over each task's strongest of 12 baselines.</p>
+          <a href="#results">See the full result tables</a>
+        </article>
+        <article>
+          <p class="poster-finding-value">5 / 6</p>
+          <h3>Vision–language settings led</h3>
+          <p>Across three tasks at 7B and 32B, including all three 32B tasks. Relative to search: 74.9% fewer tokens and 73.5% less time on average.</p>
+          <a href="#efficiency">Explore accuracy and efficiency</a>
+        </article>
+        <article>
+          <p class="poster-finding-value">7–17 s</p>
+          <h3>CPU refit from cached trajectories</h3>
+          <p>582 parameters; three fresh Llama-3.1-8B release CLI runs on a single Xeon Gold 6530 thread, from launch through checkpoint save. Trajectory collection is excluded.</p>
+          <a href="https://github.com/GongZhiren/State-of-Thought#quick-start" target="_blank" rel="noreferrer">Try the released training workflow</a>
+        </article>
+      </div>
+      <p class="poster-source">Poster highlights use the stated model and baseline comparisons. Detailed tables, exploratory experiments, case studies, and the video tutorial continue below.</p>
     </section>
 
     <section id="abstract" class="container section">
@@ -531,6 +596,10 @@
     <section id="resources" class="container section">
       <h2>Resources</h2>
       <div class="grid3">
+        <a class="card resource-card" href="#poster" style="text-decoration:none">
+          <h3>Poster highlights</h3>
+          <p>A visual guide to state-guided recall, stopping, and the main text and vision–language results.</p>
+        </a>
         <a class="card resource-card" href="tutorial.html" style="text-decoration:none">
           <h3>▶ Tutorial</h3>
           <p>A narrated, animated ~4½-minute video tour of the problem, the idea, and the results.</p>
